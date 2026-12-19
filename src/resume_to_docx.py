@@ -158,8 +158,8 @@ def render_section_entries(doc: Document, entries: List[Any]) -> None:
 
 def convert_yaml_to_docx(yaml_path: Path, out_path: Path) -> Path:
     """Load RenderCV YAML and write a formatted .docx file."""
-    yaml = YAML(typ="safe")
-    data = yaml.load(yaml_path.read_text(encoding="utf-8"))
+    safe_yaml = YAML(typ="safe")
+    data = safe_yaml.load(yaml_path.read_text(encoding="utf-8"))
     cv = data.get("cv", {})
 
     doc = Document()
